@@ -1,0 +1,142 @@
+/* 1. Global Reset & Fluid Typography */
+:root {
+  --cinema-red: #e74c3c;
+  --cinema-red-dark: #c0392b;
+  --bg-dark-primary: #050505;
+  --bg-dark-secondary: #111111;
+  --input-bg: #0a0a0a;
+  --border-subtle: #222;
+  --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* 2. Login & Register Wrapper - Fluid Grid System */
+.login-wrapper {
+  min-height: 100vh;
+  /* Dynamic gradient scaling for ultra-wide monitors */
+  background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-dark-primary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Fluid padding: scales between 1rem (mobile) and 3rem (desktop) */
+  padding: clamp(1rem, 5vw, 3rem);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* 3. Card Design - Responsive Sizing */
+.login-card {
+  width: 100%;
+  /* Max-width uses clamp to prevent card from looking too small on 4K screens */
+  max-width: clamp(320px, 90vw, 440px);
+  background: var(--bg-dark-secondary);
+  border-radius: 24px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  transition: var(--transition-smooth);
+  /* Ensures card stays centered on ultra-wide */
+  margin: auto;
+}
+
+.login-card:hover {
+  border-color: #333;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+  transform: translateY(-4px);
+}
+
+/* 4. Input & Label Architecture */
+.form-label {
+  font-size: clamp(0.7rem, 2vw, 0.8rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.75rem;
+  color: #888 !important;
+}
+
+.input-group {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.input-group-text {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-right: none !important;
+  color: var(--cinema-red) !important;
+  padding: clamp(0.75rem, 2vh, 1rem) !important;
+}
+
+.form-control {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: #fff !important;
+  padding: clamp(0.75rem, 2vh, 1rem) !important;
+  font-size: 1rem;
+  transition: var(--transition-smooth) !important;
+}
+
+.form-control:focus {
+  background-color: #0f0f0f !important;
+  border-color: var(--cinema-red) !important;
+  box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15) !important;
+}
+
+/* 5. Button - High-Resolution Scaling */
+.btn-danger {
+  background: linear-gradient(135deg, var(--cinema-red) 0%, var(--cinema-red-dark) 100%) !important;
+  border: none !important;
+  padding: clamp(0.8rem, 2.5vh, 1.2rem) !important;
+  font-weight: 800 !important;
+  font-size: clamp(0.9rem, 2vw, 1.1rem) !important;
+  letter-spacing: 2px;
+  border-radius: 12px !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.btn-danger:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(231, 76, 60, 0.4) !important;
+}
+
+/* 6. Universal Responsive Breakpoints */
+
+/* Mobile Devices (Max-width: 576px) */
+@media (max-width: 576px) {
+  .login-wrapper {
+    padding: 0; /* Full screen mobile experience */
+    align-items: flex-end; /* Card slides up from bottom or stays centered */
+  }
+  
+  .login-card {
+    border-radius: 30px 30px 0 0; /* Bottom sheet aesthetic */
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    max-width: 100%;
+    padding: 2.5rem 1.5rem !important;
+  }
+  
+  .btn-danger:hover {
+    transform: none; /* Disable hover transform on touch devices to avoid stickiness */
+  }
+}
+
+/* Tablets & Small Laptops (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .login-card {
+    padding: 3rem !important;
+  }
+}
+
+/* Ultra-Wide Monitors (2560px+) */
+@media (min-width: 2000px) {
+  .login-card {
+    max-width: 550px; /* Slightly larger card for huge resolutions */
+    padding: 4rem !important;
+  }
+  
+  body {
+    font-size: 1.2rem;
+  }
+}
