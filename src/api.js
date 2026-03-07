@@ -5,7 +5,8 @@ import axios from "axios";
  * Manages global request/response logic, authentication headers, and error handling.
  */
 
-const BASE_URL = import.meta.env.VITE_API_URL?.trim() || "http://localhost:5000/api";
+// LOCALHOST maatti RENDER URL add cheyyunnu
+const BASE_URL = import.meta.env.VITE_API_URL?.trim() || "https://cinebook-backend-m3ny.onrender.com/api";
 
 const API = axios.create({
   baseURL: BASE_URL,
@@ -72,7 +73,6 @@ API.interceptors.response.use(
     }
 
     if (status === 500) {
-      // Improved logging to catch "findOne is not a function" style errors
       console.group("❌ Backend Server Error (500)");
       console.error(`URL: ${config.url}`);
       console.error(`Message: ${data.message || 'No message provided'}`);
