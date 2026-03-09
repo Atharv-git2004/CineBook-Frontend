@@ -1,6 +1,7 @@
 import { useContext, useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import Logo from '../Logo';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -8,7 +9,6 @@ const Navbar = () => {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
 
-  // Toggle shadow on scroll
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -24,7 +24,6 @@ const Navbar = () => {
 
   const isActive = (path) => location.pathname === path;
 
-  // Safe User Data Extraction
   const firstLetter = user?.name ? user.name.charAt(0).toUpperCase() : "U";
   const firstName = user?.name ? user.name.split(" ")[0] : "Guest";
   const role = user?.role || "User";
@@ -38,9 +37,7 @@ const Navbar = () => {
         
         {/* BRAND LOGO */}
         <Link className="navbar-brand d-flex align-items-center gap-2" to="/">
-          <div className="bg-danger rounded-3 d-flex align-items-center justify-content-center shadow-sm" style={{ width: '38px', height: '38px' }}>
-            <i className="bi bi-film text-white fs-5"></i>
-          </div>
+          <Logo size={42} /> 
           <div className="d-flex flex-column leading-none">
             <span className="fw-black text-dark fs-4 mb-0" style={{ letterSpacing: '-1px', lineHeight: '1' }}>
               CINE<span className="text-danger">BOOK</span>
@@ -70,6 +67,14 @@ const Navbar = () => {
                 Theaters
               </Link>
             </li>
+
+            {user && (
+              <li className="nav-item">
+                <Link className={`nav-link px-3 fw-semibold ${isActive('/my-bookings') ? 'text-danger active-link' : 'text-dark opacity-75'}`} to="/my-bookings">
+                  Booking History
+                </Link>
+              </li>
+            )}
           </ul>
 
           {/* RIGHT SIDE: AUTH ACTIONS */}
@@ -84,25 +89,32 @@ const Navbar = () => {
                   data-bs-toggle="dropdown"
                 >
                   <div className="position-relative">
-                    <div style={{ width: '32px', height: '32px' }} className="d-flex align-items-center justify-content-center profile-avatar">
+                    <div style={{ width: '32px', height: '32px' }} className="d-flex align-items-center justify-content-center profile-avatar overflow-hidden rounded-circle">
                         {profileImage ? (
                           <img 
                             src={profileImage} 
                             alt="Profile" 
                             className="rounded-circle"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover', border: '1px solid #dc3545' }}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            referrerPolicy="no-referrer"
                             onError={(e) => {
                                 e.target.style.display = 'none';
                                 e.target.nextSibling.style.display = 'flex';
                             }}
                           />
                         ) : null}
-                        <div className="bg-danger rounded-circle d-flex align-items-center justify-content-center text-white small fw-bold"
-                          style={{ width: '32px', height: '32px', fontSize: '12px', display: profileImage ? 'none' : 'flex' }}>
+                        
+                        {/* ഈ സെക്ഷൻ ഇമേജ് ഇല്ലാത്തപ്പോൾ മാത്രം കാണിക്കും */}
+                        <div className="bg-danger d-flex align-items-center justify-content-center text-white small fw-bold"
+                          style={{ 
+                            width: '32px', 
+                            height: '32px', 
+                            fontSize: '12px', 
+                            display: profileImage ? 'none' : 'flex' 
+                          }}>
                           {firstLetter}
                         </div>
                     </div>
-
                     {/* ONLINE STATUS DOT */}
                     <span className="position-absolute bottom-0 end-0 bg-success border border-white rounded-circle"
                       style={{ width: '10px', height: '10px' }}>
@@ -115,7 +127,6 @@ const Navbar = () => {
                       {role}
                     </p>
                   </div>
-
                   <i className="bi bi-chevron-down small text-muted ms-1"></i>
                 </button>
                 
@@ -123,11 +134,6 @@ const Navbar = () => {
                   <li>
                     <Link className="dropdown-item rounded-3 py-2" to="/profile">
                       <i className="bi bi-person-circle me-3 text-muted"></i> Account Settings
-                    </Link>
-                  </li>
-                  <li>
-                    <Link className="dropdown-item rounded-3 py-2" to="/my-bookings">
-                      <i className="bi bi-ticket-detailed me-3 text-muted"></i> Booking History
                     </Link>
                   </li>
 
@@ -181,20 +187,19 @@ const Navbar = () => {
         .fw-black { font-weight: 900; }
         .nav-link { position: relative; transition: 0.3s; }
         
-        @media (min-lg-width: 992px) {
+        @media (min-width: 992px) {
           .active-link::after {
             content: '';
             position: absolute;
-            bottom: 0;
+            bottom: -5px;
             left: 1rem;
             right: 1rem;
-            height: 2px;
+            height: 3px;
             background: #dc3545;
             border-radius: 2px;
           }
         }
 
-        /* Dropdown Animation */
         .animate { animation-duration: 0.2s; -webkit-animation-duration: 0.2s; animation-fill-mode: both; }
         @keyframes slideIn {
           0% { transform: translateY(1rem); opacity: 0; }
