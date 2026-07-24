@@ -1,21 +1,21 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import API from "../../api"; 
-import "./Login.css"; 
+import API from "../../api";
+import "./Login.css";
 
 const Register = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prevData) => ({ ...prevData, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
@@ -23,15 +23,17 @@ const Register = () => {
     setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      return setError("Passwords do not match!");
+      setError("Passwords do not match!");
+      return;
     }
 
     setLoading(true);
+
     try {
       await API.post("/auth/register", {
         name: formData.name,
         email: formData.email,
-        password: formData.password
+        password: formData.password,
       });
       // Redirect to login upon successful registration
       navigate("/login");
@@ -57,7 +59,7 @@ const Register = () => {
 
           {error && (
             <div className="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger small py-3 rounded-3 mb-4 d-flex align-items-center">
-              <i className="bi bi-exclamation-triangle-fill me-2 fs-6"></i> 
+              <i className="bi bi-exclamation-triangle-fill me-2 fs-6"></i>
               <span>{error}</span>
             </div>
           )}
@@ -66,14 +68,18 @@ const Register = () => {
             <div className="mb-3">
               <label className="form-label">Full Name</label>
               <div className="input-group">
-                <span className="input-group-text"><i className="bi bi-person"></i></span>
+                <span className="input-group-text">
+                  <i className="bi bi-person"></i>
+                </span>
                 <input
                   type="text"
                   name="name"
                   className="form-control"
                   placeholder="John Doe"
+                  value={formData.name}
                   onChange={handleChange}
                   required
+                  disabled={loading}
                 />
               </div>
             </div>
@@ -81,14 +87,18 @@ const Register = () => {
             <div className="mb-3">
               <label className="form-label">Email Address</label>
               <div className="input-group">
-                <span className="input-group-text"><i className="bi bi-envelope"></i></span>
+                <span className="input-group-text">
+                  <i className="bi bi-envelope"></i>
+                </span>
                 <input
                   type="email"
                   name="email"
                   className="form-control"
                   placeholder="example@gmail.com"
+                  value={formData.email}
                   onChange={handleChange}
                   required
+                  disabled={loading}
                 />
               </div>
             </div>
@@ -96,14 +106,18 @@ const Register = () => {
             <div className="mb-3">
               <label className="form-label">Password</label>
               <div className="input-group">
-                <span className="input-group-text"><i className="bi bi-lock"></i></span>
+                <span className="input-group-text">
+                  <i className="bi bi-lock"></i>
+                </span>
                 <input
                   type="password"
                   name="password"
                   className="form-control"
                   placeholder="••••••••"
+                  value={formData.password}
                   onChange={handleChange}
                   required
+                  disabled={loading}
                 />
               </div>
             </div>
@@ -111,28 +125,28 @@ const Register = () => {
             <div className="mb-4">
               <label className="form-label">Confirm Password</label>
               <div className="input-group">
-                <span className="input-group-text"><i className="bi bi-shield-check"></i></span>
+                <span className="input-group-text">
+                  <i className="bi bi-shield-check"></i>
+                </span>
                 <input
                   type="password"
                   name="confirmPassword"
                   className="form-control"
                   placeholder="••••••••"
+                  value={formData.confirmPassword}
                   onChange={handleChange}
                   required
+                  disabled={loading}
                 />
               </div>
             </div>
 
-            <button 
-              type="submit" 
-              className="btn btn-danger w-100 py-3 fw-black tracking-widest transition-all mb-3" 
+            <button
+              type="submit"
+              className="btn btn-danger w-100 py-3 fw-black tracking-widest transition-all mb-3"
               disabled={loading}
             >
-              {loading ? (
-                <span className="spinner-border spinner-border-sm"></span>
-              ) : (
-                "CREATE ACCOUNT"
-              )}
+              {loading ? <span className="spinner-border spinner-border-sm"></span> : "CREATE ACCOUNT"}
             </button>
           </form>
 
@@ -148,7 +162,6 @@ const Register = () => {
       </div>
 
       <style>{`
-        /* Local overrides for the Register specifically while using global Login.css classes */
         .fw-black { font-weight: 900; }
         .tracking-widest { letter-spacing: 2px; }
         .tracking-tighter { letter-spacing: -1.5px; }
@@ -163,7 +176,6 @@ const Register = () => {
           to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Ensure form spacing scales with screen height */
         @media (min-height: 900px) {
           .custom-form-spacing .mb-3 { margin-bottom: 1.5rem !important; }
         }

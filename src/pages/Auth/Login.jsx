@@ -29,6 +29,11 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!email || !password) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -45,10 +50,10 @@ const Login = () => {
   const handleGoogleSuccess = async (credentialResponse) => {
     setLoading(true);
     setError("");
-    
+
     try {
       const response = await API.post("/auth/google", {
-        tokenId: credentialResponse.credential, 
+        tokenId: credentialResponse.credential,
       });
 
       if (response.data.success) {
@@ -67,7 +72,6 @@ const Login = () => {
     <div className="login-page-container container-fluid d-flex align-items-center justify-content-center p-3">
       <div className="login-glass-card shadow-2xl overflow-hidden w-100">
         <div className="row g-0 h-100">
-          
           {/* Main Login Side */}
           <div className="col-12 p-4 p-sm-5 d-flex flex-column justify-content-center">
             <div className="brand-header text-center mb-4">
@@ -97,6 +101,7 @@ const Login = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
@@ -114,11 +119,16 @@ const Login = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
 
-              <button type="submit" className="btn btn-danger w-100 py-3 fw-black tracking-widest transition-all hover-glow mb-4" disabled={loading}>
+              <button
+                type="submit"
+                className="btn btn-danger w-100 py-3 fw-black tracking-widest transition-all hover-glow mb-4"
+                disabled={loading}
+              >
                 {loading ? <span className="spinner-border spinner-border-sm"></span> : "VALIDATE & ENTER"}
               </button>
             </form>
@@ -181,13 +191,11 @@ const Login = () => {
 
         .line { height: 1px; }
 
-        /* Mobile specific adjustments */
         @media (max-width: 576px) {
           .login-glass-card { border-radius: 0; background: #000; border: none; }
           .login-page-container { padding: 0 !important; background: #000; }
         }
 
-        /* Animation */
         .animate-fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       `}</style>
