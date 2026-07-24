@@ -208,7 +208,7 @@ const MyBookings = () => {
         }
 
         .object-fit-cover { object-fit: cover; }
-        .transition-all { transition: 0.3s ease; }
+        .transition-all { transition: 0.3s ease; }  
         .shadow-danger { box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3); }
         .hover-lift:hover { transform: translateY(-2px); }
       `}</style>

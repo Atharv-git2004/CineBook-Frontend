@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import API from '../../api';
-import { Link } from 'react-router-dom';
-import { Carousel } from 'react-bootstrap'; 
+import { useState, useEffect } from "react";
+import API from "../../api";
+import { Link } from "react-router-dom";
+import { Carousel } from "react-bootstrap";
 
 const Home = () => {
   const [movies, setMovies] = useState([]);
@@ -16,7 +16,7 @@ const Home = () => {
     const fetchMovies = async () => {
       try {
         setLoading(true);
-        const response = await API.get('/movies');
+        const response = await API.get("/movies");
         const movieData = response.data.success !== undefined ? response.data.data : response.data;
         setMovies(Array.isArray(movieData) ? movieData : []);
       } catch (error) {
@@ -31,26 +31,25 @@ const Home = () => {
 
   const getImageUrl = (path) => {
     if (!path) return "https://via.placeholder.com/1200x600?text=No+Image+Available";
-    if (path.startsWith('http')) return path;
-    return `${BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
+    if (path.startsWith("http")) return path;
+    return `${BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
   };
 
-  const filteredMovies = movies.filter(movie => {
+  const filteredMovies = movies.filter((movie) => {
     const title = movie.title || "";
-    const movieGenres = Array.isArray(movie.genre) ? movie.genre : (movie.genre ? movie.genre.split(',') : []);
+    const movieGenres = Array.isArray(movie.genre) ? movie.genre : movie.genre ? movie.genre.split(",") : [];
     const matchesSearch = title.toLowerCase().includes(search.toLowerCase());
-    const matchesGenre = selectedGenre === "All" || 
-      movieGenres.some(g => g?.trim().toLowerCase() === selectedGenre.toLowerCase());
+    const matchesGenre =
+      selectedGenre === "All" || movieGenres.some((g) => g?.trim().toLowerCase() === selectedGenre.toLowerCase());
     return matchesSearch && matchesGenre;
   });
 
-  const featuredMovies = filteredMovies.filter(movie => movie.isFeatured === true);
-  const nowShowingMovies = filteredMovies.filter(movie => movie.isUpcoming !== true);
-  const comingSoonMovies = filteredMovies.filter(movie => movie.isUpcoming === true);
+  const featuredMovies = filteredMovies.filter((movie) => movie.isFeatured === true);
+  const nowShowingMovies = filteredMovies.filter((movie) => movie.isUpcoming !== true);
+  const comingSoonMovies = filteredMovies.filter((movie) => movie.isUpcoming === true);
 
   return (
     <div className="universal-home-container bg-white">
-      
       {/* HERO SECTION */}
       <section className="carousel-outer-container shadow-lg">
         <Carousel fade indicators={true} interval={5000} pause={false}>
@@ -58,20 +57,14 @@ const Home = () => {
             featuredMovies.map((movie) => (
               <Carousel.Item key={movie._id}>
                 <div className="hero-slide">
-                  <img
-                    className="hero-image"
-                    src={getImageUrl(movie.bannerUrl || movie.posterUrl)}
-                    alt={movie.title}
-                  />
+                  <img className="hero-image" src={getImageUrl(movie.bannerUrl || movie.posterUrl)} alt={movie.title} />
                   <div className="hero-gradient-overlay"></div>
                   <div className="hero-content-wrapper">
                     <div className="container-fluid container-xxl">
                       <div className="col-12 col-md-8 col-lg-6 text-start animate-fade-up">
                         <span className="featured-badge">TRENDING NOW</span>
                         <h1 className="hero-title">{movie.title}</h1>
-                        <p className="hero-description d-none d-md-block">
-                          {movie.description?.substring(0, 180)}...
-                        </p>
+                        <p className="hero-description d-none d-md-block">{movie.description?.substring(0, 180)}...</p>
                         <Link to={`/movie/${movie._id}`} className="btn-hero-cta">
                           GET TICKETS
                         </Link>
@@ -83,9 +76,9 @@ const Home = () => {
             ))
           ) : (
             <Carousel.Item>
-               <div className="hero-slide-placeholder">
-                  <i className="bi bi-film display-1 opacity-25"></i>
-               </div>
+              <div className="hero-slide-placeholder">
+                <i className="bi bi-film display-1 opacity-25"></i>
+              </div>
             </Carousel.Item>
           )}
         </Carousel>
@@ -96,29 +89,29 @@ const Home = () => {
         <div className="container-fluid container-xxl py-3">
           <div className="row g-3 align-items-center">
             <div className="col-12 col-lg-4">
-               <div className="search-box">
-                  <i className="bi bi-search text-muted"></i>
-                  <input 
-                    type="text" 
-                    className="form-control-custom" 
-                    placeholder="Search for movies..." 
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-               </div>
+              <div className="search-box">
+                <i className="bi bi-search text-muted"></i>
+                <input
+                  type="text"
+                  className="form-control-custom"
+                  placeholder="Search for movies..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
             </div>
             <div className="col-12 col-lg-8">
-               <div className="genre-scroll-container">
-                  {genres.map(genre => (
-                    <button 
-                      key={genre}
-                      onClick={() => setSelectedGenre(genre)}
-                      className={`genre-pill ${selectedGenre === genre ? 'active' : ''}`}
-                    >
-                      {genre}
-                    </button>
-                  ))}
-               </div>
+              <div className="genre-scroll-container">
+                {genres.map((genre) => (
+                  <button
+                    key={genre}
+                    onClick={() => setSelectedGenre(genre)}
+                    className={`genre-pill ${selectedGenre === genre ? "active" : ""}`}
+                  >
+                    {genre}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -152,7 +145,9 @@ const Home = () => {
             </div>
             <div className="row g-4 g-md-5">
               {comingSoonMovies.length > 0 ? (
-                comingSoonMovies.map((movie) => <MovieCard key={movie._id} movie={movie} getImageUrl={getImageUrl} isUpcoming={true} />)
+                comingSoonMovies.map((movie) => (
+                  <MovieCard key={movie._id} movie={movie} getImageUrl={getImageUrl} isUpcoming={true} />
+                ))
               ) : (
                 <div className="empty-state">Check back later for new releases!</div>
               )}
@@ -187,7 +182,7 @@ const Home = () => {
 };
 
 const MovieCard = ({ movie, getImageUrl, isUpcoming }) => {
-  const displayGenre = Array.isArray(movie.genre) ? movie.genre.slice(0, 2).join(' / ') : movie.genre;
+  const displayGenre = Array.isArray(movie.genre) ? movie.genre.slice(0, 2).join(" / ") : movie.genre;
 
   return (
     <div className="col-6 col-md-4 col-lg-4 col-xl-3">
@@ -207,8 +202,8 @@ const MovieCard = ({ movie, getImageUrl, isUpcoming }) => {
               <span className="language-badge">{movie.language}</span>
               <span className="genre-text ms-2">{displayGenre}</span>
             </div>
-            <button className={`btn-card-action shadow-sm ${isUpcoming ? 'btn-upcoming' : 'btn-booking'}`}>
-              {isUpcoming ? 'VIEW DETAILS' : 'BOOK TICKETS'}
+            <button className={`btn-card-action shadow-sm ${isUpcoming ? "btn-upcoming" : "btn-booking"}`}>
+              {isUpcoming ? "VIEW DETAILS" : "BOOK TICKETS"}
             </button>
           </div>
         </Link>
