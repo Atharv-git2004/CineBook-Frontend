@@ -401,16 +401,11 @@ const MovieDetails = () => {
               )}
             </section>
 
-            {/* OFFICIAL TRAILER (Inline Custom Player) */}
+            {/* OFFICIAL TRAILER */}
             <section id="trailer" className="cb-card p-3 p-sm-4 mb-4">
-              <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                <div>
-                  <div className="cb-section-eyebrow">Watch Right Here</div>
-                  <h2 className="cb-section-title fs-4">Official Trailer</h2>
-                </div>
-                <span className="cb-pill cb-pill-accent py-1 px-3" style={{ fontSize: "11px" }}>
-                  <i className="bi bi-play-btn-fill"></i> Inline Player
-                </span>
+              <div className="mb-3">
+                <div className="cb-section-eyebrow">Watch Right Here</div>
+                <h2 className="cb-section-title fs-4">Official Trailer</h2>
               </div>
               <TrailerPlayer
                 videoId={videoId}

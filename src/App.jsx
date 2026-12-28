@@ -56,8 +56,19 @@ const LayoutWrapper = ({ children }) => {
   const location = useLocation();
   const path = location.pathname.toLowerCase();
 
-  // Hide Navbar/Footer for panel pages
-  const isPanelPage = path.startsWith("/admin") || path.startsWith("/theater");
+  // Hide Navbar/Footer/MobileBottomNav only for admin and theater-owner panel routes
+  // (Keep them visible on public /theaters and /theater/:id pages)
+  const theaterPanelPrefixes = [
+    "/theater/dashboard",
+    "/theater/register-theater",
+    "/theater/manage-movies",
+    "/theater/manage-shows",
+    "/theater/add-show",
+    "/theater/edit-show",
+    "/theater/bookings",
+  ];
+  const isPanelPage =
+    path.startsWith("/admin") || theaterPanelPrefixes.some((prefix) => path.startsWith(prefix));
 
   return (
     <>
