@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext";
 import API from "../../api";
 import "./Login.css";
 
@@ -12,6 +13,7 @@ const Register = () => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -30,13 +32,27 @@ const Register = () => {
     setLoading(true);
 
     try {
-      await API.post("/auth/register", {
+      const response = await API.post("/auth/register", {
         name: formData.name.trim(),
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
       });
-      // Redirect to login upon successful registration
-      navigate("/login");
+
+      const payload = response.data?.data || response.data;
+      if (payload?.token) {
+        // Automatically sign in the newly registered user
+        login(response.data);
+        const role = (payload.role || "user").toLowerCase().trim();
+        if (role === "admin") {
+          navigate("/admin/dashboard");
+        } else if (role === "theater") {
+          navigate("/theater/dashboard");
+        } else {
+          navigate("/");
+        }
+      } else {
+        navigate("/login");
+      }
     } catch (err) {
       if (err.code === "ECONNABORTED") {
         setError("Server timed out. If the backend is waking up on Render, please retry in a few seconds.");
