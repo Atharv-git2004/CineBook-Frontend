@@ -5,15 +5,26 @@ import axios from "axios";
  * Manages global request/response logic, authentication headers, and error handling.
  */
 
-// Replace localhost with the deployed Render backend URL
-const BASE_URL = import.meta.env.VITE_API_URL?.trim() || "https://cinebook-backend-m3ny.onrender.com/api";
+// Auto-select local backend on localhost and Render backend in production.
+// Set VITE_API_URL in .env / Vercel to override explicitly.
+const isLocalhost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1");
+
+const BASE_URL =
+  import.meta.env.VITE_API_URL?.trim() ||
+  (isLocalhost
+    ? "http://localhost:5000/api"
+    : "https://cinebook-backend-m3ny.onrender.com/api");
 
 const API = axios.create({
   baseURL: BASE_URL,
+  timeout: 45000,
   headers: {
     "Content-Type": "application/json",
   },
-  withCredentials: true, 
+  withCredentials: true,
 });
 
 /**

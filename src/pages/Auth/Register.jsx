@@ -31,14 +31,20 @@ const Register = () => {
 
     try {
       await API.post("/auth/register", {
-        name: formData.name,
-        email: formData.email,
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
         password: formData.password,
       });
       // Redirect to login upon successful registration
       navigate("/login");
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed. Please try again.");
+      if (err.code === "ECONNABORTED") {
+        setError("Server timed out. If the backend is waking up on Render, please retry in a few seconds.");
+      } else if (!err.response) {
+        setError("Cannot reach the server. Check that the backend is running.");
+      } else {
+        setError(err.response?.data?.message || "Registration failed. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -74,6 +80,7 @@ const Register = () => {
                 <input
                   type="text"
                   name="name"
+                  autoComplete="name"
                   className="form-control"
                   placeholder="John Doe"
                   value={formData.name}
@@ -93,6 +100,7 @@ const Register = () => {
                 <input
                   type="email"
                   name="email"
+                  autoComplete="email"
                   className="form-control"
                   placeholder="example@gmail.com"
                   value={formData.email}
@@ -112,6 +120,7 @@ const Register = () => {
                 <input
                   type="password"
                   name="password"
+                  autoComplete="new-password"
                   className="form-control"
                   placeholder="••••••••"
                   value={formData.password}
@@ -131,6 +140,7 @@ const Register = () => {
                 <input
                   type="password"
                   name="confirmPassword"
+                  autoComplete="new-password"
                   className="form-control"
                   placeholder="••••••••"
                   value={formData.confirmPassword}

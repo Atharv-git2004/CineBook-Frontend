@@ -21,9 +21,8 @@ const BookingSuccess = () => {
       return () => clearTimeout(timer);
     }
 
-    // Artificial delay to allow ticket generation animation to play
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
+    // Show ticket immediately without artificial waiting
+    setLoading(false);
   }, [booking, navigate]);
 
   // Loading State with Scanner Animation
@@ -58,7 +57,7 @@ const BookingSuccess = () => {
   );
 
   return (
-    <div className="min-vh-100 py-4 py-md-5 ticket-page-bg" style={{ background: "radial-gradient(circle at center, #1a0a0c 0%, #050505 100%)" }}>
+    <div className="cb-page py-4 py-md-5 ticket-page-bg">
       <div className="container fluid-container">
         <div className="row justify-content-center">
           <div className="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">

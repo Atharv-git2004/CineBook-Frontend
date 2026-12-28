@@ -86,7 +86,7 @@ const Payment = () => {
   if (!bookingData) return null;
 
   return (
-    <div className="payment-page bg-black min-vh-100 d-flex align-items-center">
+    <div className="cb-page d-flex align-items-center">
       <div className="container-fluid container-xxl py-5">
         <div className="row justify-content-center">
           <div className="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5 col-xxl-4">

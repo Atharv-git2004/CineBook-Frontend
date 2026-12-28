@@ -5,6 +5,7 @@ import { AuthContext, AuthProvider } from "./context/AuthContext";
 // Always needed - Keep sync
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import MobileBottomNav from "./components/MobileBottomNav";
 import "./App.css";
 
 // Lazy Loaded Auth Pages
@@ -63,6 +64,7 @@ const LayoutWrapper = ({ children }) => {
       {!isPanelPage && <Navbar />}
       <div className={isPanelPage ? "panel-content" : "main-content"}>{children}</div>
       {!isPanelPage && <Footer />}
+      {!isPanelPage && <MobileBottomNav />}
     </>
   );
 };

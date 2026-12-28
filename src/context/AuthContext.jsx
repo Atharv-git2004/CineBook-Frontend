@@ -89,6 +89,7 @@ export const AuthProvider = ({ children }) => {
   // Memoizing the context value to optimize performance and prevent unnecessary re-renders
   const authValue = useMemo(() => ({
     user,
+    setUser,
     login,
     logout,
     loading

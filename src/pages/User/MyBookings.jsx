@@ -24,8 +24,7 @@ const MyBookings = () => {
       } catch (error) {
         console.error("Error fetching bookings:", error);
       } finally {
-        // Enforce a minimum loading time for a smoother UI transition
-        setTimeout(() => setLoading(false), 800);
+        setLoading(false);
       }
     };
     fetchMyBookings();
@@ -64,8 +63,8 @@ const MyBookings = () => {
   );
 
   return (
-    <div className="min-vh-100 py-5" style={{ backgroundColor: "#0b0b0b" }}>
-      <div className="container-fluid container-xxl">
+    <div className="cb-page py-5">
+      <div className="container-fluid container-xxl px-3 px-lg-4">
         
         {/* Dashboard Header */}
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3 px-2">
@@ -193,7 +192,7 @@ const MyBookings = () => {
 
         .perforation-top, .perforation-bottom {
           position: absolute; left: calc(25% - 12px); width: 24px; height: 24px;
-          background: #0b0b0b; border-radius: 50%; z-index: 5;
+          background: var(--cb-bg); border-radius: 50%; z-index: 5;
         }
         .perforation-top { top: -12px; }
         .perforation-bottom { bottom: -12px; }

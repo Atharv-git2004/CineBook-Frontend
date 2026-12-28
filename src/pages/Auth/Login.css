@@ -1,12 +1,12 @@
 /* 1. Global Reset & Fluid Typography */
 :root {
-  --cinema-red: #e74c3c;
-  --cinema-red-dark: #c0392b;
-  --bg-dark-primary: #050505;
-  --bg-dark-secondary: #111111;
-  --input-bg: #0a0a0a;
-  --border-subtle: #222;
-  --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  --cinema-red: #e50914;
+  --cinema-red-dark: #b80710;
+  --bg-dark-primary: #08090d;
+  --bg-dark-secondary: #131620;
+  --input-bg: #0c0f17;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* 2. Login & Register Wrapper - Fluid Grid System */

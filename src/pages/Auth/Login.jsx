@@ -38,10 +38,19 @@ const Login = () => {
     setError("");
 
     try {
-      const response = await API.post("/auth/login", { email, password });
+      const response = await API.post("/auth/login", {
+        email: email.trim().toLowerCase(),
+        password,
+      });
       handleLoginSuccess(response.data);
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed. Please check credentials.");
+      if (err.code === "ECONNABORTED") {
+        setError("Server timed out. If the backend is waking up on Render, please retry in a few seconds.");
+      } else if (!err.response) {
+        setError("Cannot reach the server. Check that the backend is running.");
+      } else {
+        setError(err.response?.data?.message || "Login failed. Please check credentials.");
+      }
     } finally {
       setLoading(false);
     }
@@ -96,6 +105,7 @@ const Login = () => {
                   </span>
                   <input
                     type="email"
+                    autoComplete="email"
                     className="form-control bg-black-20 border-0 text-white shadow-none py-3 px-2"
                     placeholder="Enter your email"
                     value={email}
@@ -114,6 +124,7 @@ const Login = () => {
                   </span>
                   <input
                     type="password"
+                    autoComplete="current-password"
                     className="form-control bg-black-20 border-0 text-white shadow-none py-3 px-2"
                     placeholder="••••••••"
                     value={password}
