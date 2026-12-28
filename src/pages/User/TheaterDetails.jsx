@@ -157,7 +157,7 @@ const TheaterDetails = () => {
                   <div className="col-12 col-md-9 p-4 p-lg-5 bg-white d-flex flex-column justify-content-center">
                     <h3 className="fw-black text-dark mb-1">{group.movie?.title}</h3>
                     <p className="text-muted small text-uppercase fw-bold mb-4">
-                        <span className="text-danger">{group.movie?.genre}</span> • {group.movie?.language}
+                        <span className="text-danger">{Array.isArray(group.movie?.genre) ? group.movie.genre.join(', ') : group.movie?.genre}</span> • {group.movie?.language}
                     </p>
                     
                     <div className="d-flex flex-wrap gap-3">

@@ -104,7 +104,7 @@ const Navbar = () => {
                           />
                         ) : null}
                         
-                        {/* ഈ സെക്ഷൻ ഇമേജ് ഇല്ലാത്തപ്പോൾ മാത്രം കാണിക്കും */}
+                        {/* Show initial avatar fallback only when no profile image is available */}
                         <div className="bg-danger d-flex align-items-center justify-content-center text-white small fw-bold"
                           style={{ 
                             width: '32px', 

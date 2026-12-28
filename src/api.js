@@ -5,7 +5,7 @@ import axios from "axios";
  * Manages global request/response logic, authentication headers, and error handling.
  */
 
-// LOCALHOST maatti RENDER URL add cheyyunnu
+// Replace localhost with the deployed Render backend URL
 const BASE_URL = import.meta.env.VITE_API_URL?.trim() || "https://cinebook-backend-m3ny.onrender.com/api";
 
 const API = axios.create({

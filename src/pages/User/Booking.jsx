@@ -12,7 +12,7 @@ const Booking = () => {
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // 1. Data fetch cheyyunna function separate aakki
+  // 1. Separate helper function to fetch show details
   const fetchShowDetails = async () => {
     try {
       const { data } = await API.get(`/shows/${showId}`);
@@ -27,8 +27,8 @@ const Booking = () => {
   useEffect(() => {
     fetchShowDetails();
     
-    // 2. AUTO-REFRESH: Ella 5 second-ilum puthiya data fetch cheyyum.
-    // Aarenkilum seat book cheythaal udanadi page-il update aakum.
+    // 2. AUTO-REFRESH: Fetch latest seat data every 5 seconds
+    // so any seat booked by another user updates immediately.
     const interval = setInterval(() => {
       fetchShowDetails();
     }, 5000);
@@ -48,7 +48,7 @@ const Booking = () => {
   }, [show]);
 
   const handleSeatClick = (seatId) => {
-    // 3. STRICT TYPE CHECK: String aakki maati check cheyyunnu
+    // 3. STRICT TYPE CHECK: Compare seat numbers as strings
     const seat = show.seats.find(s => String(s.seatNumber) === String(seatId));
     const isBooked = seat?.isBooked || (show.bookedSeats && show.bookedSeats.some(b => String(b) === String(seatId)));
     
@@ -78,7 +78,7 @@ const Booking = () => {
     navigate('/payment', { state: { bookingData } });
   };
 
-  // Loading state handle cheyyunnu
+  // Handle initial loading state
   if (loading && !show) return (
     <div className="loader-overlay">
         <div className="seat-spinner mb-3"></div>

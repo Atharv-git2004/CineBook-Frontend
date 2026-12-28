@@ -269,7 +269,7 @@ const MovieDetails = () => {
                     <img src={getImageUrl(person.image || person.photoUrl)} className="rounded-circle me-3" style={{ width: '50px', height: '50px', objectFit: 'cover' }} alt={person.name} />
                     <div>
                       <h6 className="mb-0 fw-bold small">{person.name}</h6>
-                      <small className="text-danger" style={{ fontSize: '10px' }}>{person.role || 'Cast'}</small>
+                      <small className="text-danger" style={{ fontSize: '10px' }}>{person.roleName || person.role || 'Cast'}</small>
                     </div>
                   </div>
                 ))
