@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useContext } from "react";
+import React, { lazy, Suspense, useContext, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext, AuthProvider } from "./context/AuthContext";
 
@@ -120,11 +120,26 @@ const NotFound = () => {
   );
 };
 
+/* ---------------- SCROLL TO TOP ---------------- */
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname, hash]);
+
+  return null;
+};
+
 /* ---------------- MAIN APP ---------------- */
 function App() {
   return (
     <AuthProvider>
       <Router>
+        <ScrollToTop />
         <LayoutWrapper>
           <Suspense fallback={<PageLoader />}>
             <Routes>
