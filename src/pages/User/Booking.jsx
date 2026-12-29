@@ -83,32 +83,82 @@ const getSeatViewMetrics = (seatNumber, totalSeats) => {
   };
 };
 
+const extractYouTubeId = (url) => {
+  if (!url) return null;
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
+  const match = url.match(regExp);
+  return match && match[2].length === 11 ? match[2] : null;
+};
+
 /**
  * Interactive 3D auditorium screen preview rendered from the perspective of a chosen seat.
+ * Plays the movie's actual trailer live on the angled 3D cinema screen.
  */
-const ScreenViewPreview = ({ metrics, bannerUrl, movieTitle, expanded = false, onExpand, onClose }) => {
+const ScreenViewPreview = ({
+  metrics,
+  bannerUrl,
+  videoId,
+  movieTitle,
+  expanded = false,
+  paused = false,
+  onExpand,
+  onClose,
+}) => {
+  const [playTrailer, setPlayTrailer] = useState(true);
+  const [muted, setMuted] = useState(true);
+
   if (!metrics) return null;
+
+  const shouldRenderIframe = Boolean(videoId && playTrailer && !paused);
+  const embedSrc = videoId
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0`
+    : null;
 
   return (
     <div className={`cb-view-shell ${expanded ? "expanded" : ""}`}>
       <div className="d-flex align-items-center justify-content-between mb-2 gap-2">
-        <div className="d-flex align-items-center gap-2">
-          <span className="cb-view-dot"></span>
-          <span className="fw-bold text-white small">
+        <div className="d-flex align-items-center gap-2 overflow-hidden">
+          <span className="cb-view-dot flex-shrink-0"></span>
+          <span className="fw-bold text-white small text-truncate">
             View from Seat <span style={{ color: "#38bdf8" }}>{metrics.seatCode}</span>
           </span>
-          <span className={`cb-tier-mini ${metrics.tierKey}`}>{metrics.tier}</span>
+          <span className={`cb-tier-mini flex-shrink-0 ${metrics.tierKey}`}>{metrics.tier}</span>
         </div>
 
-        {expanded ? (
-          <button type="button" className="cb-icon-btn" onClick={onClose} aria-label="Close expanded view">
-            <i className="bi bi-x-lg"></i>
-          </button>
-        ) : (
-          <button type="button" className="cb-icon-btn" onClick={onExpand} title="Expand full screen view">
-            <i className="bi bi-arrows-fullscreen"></i>
-          </button>
-        )}
+        <div className="d-flex align-items-center gap-1 flex-shrink-0">
+          {videoId && (
+            <>
+              <button
+                type="button"
+                className="cb-icon-btn"
+                onClick={() => setMuted((m) => !m)}
+                title={muted ? "Unmute trailer audio" : "Mute trailer audio"}
+                aria-label={muted ? "Unmute trailer" : "Mute trailer"}
+              >
+                <i className={`bi ${muted ? "bi-volume-mute-fill" : "bi-volume-up-fill"}`}></i>
+              </button>
+              <button
+                type="button"
+                className="cb-icon-btn"
+                onClick={() => setPlayTrailer((p) => !p)}
+                title={playTrailer ? "Pause trailer preview" : "Play trailer preview"}
+                aria-label={playTrailer ? "Pause preview" : "Play preview"}
+              >
+                <i className={`bi ${playTrailer ? "bi-pause-fill" : "bi-play-fill"}`}></i>
+              </button>
+            </>
+          )}
+
+          {expanded ? (
+            <button type="button" className="cb-icon-btn" onClick={onClose} aria-label="Close expanded view">
+              <i className="bi bi-x-lg"></i>
+            </button>
+          ) : (
+            <button type="button" className="cb-icon-btn" onClick={onExpand} title="Expand full screen view">
+              <i className="bi bi-arrows-fullscreen"></i>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* 3D Auditorium Stage */}
@@ -136,6 +186,7 @@ const ScreenViewPreview = ({ metrics, bannerUrl, movieTitle, expanded = false, o
               transform: `translate3d(${metrics.translateX}%, ${metrics.translateY}%, 0) rotateY(${metrics.rotateY}deg) rotateX(${metrics.rotateX}deg) scale(${metrics.scale})`,
             }}
           >
+            {/* Poster stays underneath as instant backdrop while trailer loads */}
             {bannerUrl ? (
               <img src={bannerUrl} alt={movieTitle || "Movie Screen"} className="cb-virtual-screen-img" />
             ) : (
@@ -143,6 +194,19 @@ const ScreenViewPreview = ({ metrics, bannerUrl, movieTitle, expanded = false, o
                 <span>{movieTitle || "CINEMA SCREEN"}</span>
               </div>
             )}
+
+            {/* Live Trailer Projected Onto the 3D Angled Screen */}
+            {shouldRenderIframe && (
+              <iframe
+                key={`${videoId}-${muted ? "m" : "u"}-${expanded ? "exp" : "mini"}`}
+                src={embedSrc}
+                title={`${movieTitle || "Movie"} screen preview trailer`}
+                className="cb-virtual-screen-video"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            )}
+
             <div className="cb-virtual-screen-sheen"></div>
             <div className="cb-virtual-screen-vignette"></div>
           </div>
@@ -175,6 +239,14 @@ const ScreenViewPreview = ({ metrics, bannerUrl, movieTitle, expanded = false, o
           <i className="bi bi-camera-video me-1"></i>
           {metrics.viewLabel}
         </div>
+
+        {/* Live playing indicator */}
+        {shouldRenderIframe && (
+          <div className="cb-live-trailer-badge">
+            <span className="cb-live-dot" style={{ width: "6px", height: "6px", background: "#ff2530", boxShadow: "0 0 8px #ff2530" }}></span>
+            LIVE TRAILER
+          </div>
+        )}
       </div>
 
       {/* Seat View Metrics */}
@@ -207,6 +279,7 @@ const Booking = () => {
   const navigate = useNavigate();
 
   const [show, setShow] = useState(null);
+  const [fallbackTrailerUrl, setFallbackTrailerUrl] = useState("");
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [previewSeat, setPreviewSeat] = useState(null);
   const [showFullView, setShowFullView] = useState(false);
@@ -280,7 +353,28 @@ const Booking = () => {
     return path.startsWith("http") ? path : `${BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
   };
 
+  // Fallback fetch if an older backend deployment omits movie.trailerUrl in /shows/:id
+  useEffect(() => {
+    const movieId = show?.movie?._id;
+    if (!movieId || show?.movie?.trailerUrl || fallbackTrailerUrl) return;
+    let cancelled = false;
+    API.get(`/movies/${movieId}`)
+      .then((res) => {
+        if (!cancelled && res.data?.trailerUrl) {
+          setFallbackTrailerUrl(res.data.trailerUrl);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [show?.movie?._id, show?.movie?.trailerUrl, fallbackTrailerUrl]);
+
   const bannerUrl = getImageUrl(show?.movie?.bannerUrl || show?.movie?.posterUrl);
+  const trailerVideoId = useMemo(
+    () => extractYouTubeId(show?.movie?.trailerUrl || fallbackTrailerUrl),
+    [show?.movie?.trailerUrl, fallbackTrailerUrl]
+  );
 
   const previewMetrics = useMemo(() => {
     if (!previewSeat || !show) return null;
@@ -550,7 +644,9 @@ const Booking = () => {
                 <ScreenViewPreview
                   metrics={previewMetrics}
                   bannerUrl={bannerUrl}
+                  videoId={trailerVideoId}
                   movieTitle={show?.movie?.title}
+                  paused={showFullView}
                   onExpand={() => setShowFullView(true)}
                 />
               </div>
@@ -628,6 +724,7 @@ const Booking = () => {
             <ScreenViewPreview
               metrics={previewMetrics}
               bannerUrl={bannerUrl}
+              videoId={trailerVideoId}
               movieTitle={show?.movie?.title}
               expanded={true}
               onClose={() => setShowFullView(false)}
@@ -994,9 +1091,41 @@ const Booking = () => {
           background: #0b0d13;
         }
         .cb-virtual-screen-img {
+          position: relative;
+          z-index: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+        .cb-virtual-screen-video {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          pointer-events: none;
+          transform: scale(1.22);
+          transform-origin: center;
+          background: transparent;
+        }
+        .cb-live-trailer-badge {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          z-index: 5;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(8, 9, 13, 0.72);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(229, 9, 20, 0.45);
+          color: #fecaca;
+          font-size: 9px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          padding: 4px 9px;
+          border-radius: 999px;
         }
         .cb-virtual-screen-fallback {
           width: 100%;
@@ -1012,12 +1141,14 @@ const Booking = () => {
         .cb-virtual-screen-sheen {
           position: absolute;
           inset: 0;
-          background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, transparent 45%, rgba(0,0,0,0.2) 100%);
+          z-index: 2;
+          background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.18) 100%);
           pointer-events: none;
         }
         .cb-virtual-screen-vignette {
           position: absolute;
           inset: 0;
+          z-index: 2;
           box-shadow: inset 0 0 28px rgba(0,0,0,0.55);
           pointer-events: none;
         }

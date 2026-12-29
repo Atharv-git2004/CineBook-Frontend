@@ -96,7 +96,7 @@ const Login = () => {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-2">
+            <form onSubmit={handleSubmit} className="mt-2" autoComplete="off">
               <div className="mb-3">
                 <label className="form-label text-secondary extra-small fw-black tracking-widest">EMAIL IDENTITY</label>
                 <div className="input-group custom-input-group">
@@ -105,7 +105,10 @@ const Login = () => {
                   </span>
                   <input
                     type="email"
-                    autoComplete="email"
+                    name="cinebook_login_email"
+                    autoComplete="off"
+                    readOnly
+                    onFocus={(e) => e.currentTarget.removeAttribute("readonly")}
                     className="form-control bg-black-20 border-0 text-white shadow-none py-3 px-2"
                     placeholder="Enter your email"
                     value={email}
@@ -124,7 +127,10 @@ const Login = () => {
                   </span>
                   <input
                     type="password"
-                    autoComplete="current-password"
+                    name="cinebook_login_password"
+                    autoComplete="new-password"
+                    readOnly
+                    onFocus={(e) => e.currentTarget.removeAttribute("readonly")}
                     className="form-control bg-black-20 border-0 text-white shadow-none py-3 px-2"
                     placeholder="••••••••"
                     value={password}

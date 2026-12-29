@@ -86,7 +86,7 @@ const Register = () => {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="custom-form-spacing">
+          <form onSubmit={handleSubmit} className="custom-form-spacing" autoComplete="off">
             <div className="mb-3">
               <label className="form-label">Full Name</label>
               <div className="input-group">
@@ -96,7 +96,9 @@ const Register = () => {
                 <input
                   type="text"
                   name="name"
-                  autoComplete="name"
+                  autoComplete="off"
+                  readOnly
+                  onFocus={(e) => e.currentTarget.removeAttribute("readonly")}
                   className="form-control"
                   placeholder="John Doe"
                   value={formData.name}
@@ -116,7 +118,9 @@ const Register = () => {
                 <input
                   type="email"
                   name="email"
-                  autoComplete="email"
+                  autoComplete="off"
+                  readOnly
+                  onFocus={(e) => e.currentTarget.removeAttribute("readonly")}
                   className="form-control"
                   placeholder="example@gmail.com"
                   value={formData.email}
@@ -137,6 +141,8 @@ const Register = () => {
                   type="password"
                   name="password"
                   autoComplete="new-password"
+                  readOnly
+                  onFocus={(e) => e.currentTarget.removeAttribute("readonly")}
                   className="form-control"
                   placeholder="••••••••"
                   value={formData.password}
@@ -157,6 +163,8 @@ const Register = () => {
                   type="password"
                   name="confirmPassword"
                   autoComplete="new-password"
+                  readOnly
+                  onFocus={(e) => e.currentTarget.removeAttribute("readonly")}
                   className="form-control"
                   placeholder="••••••••"
                   value={formData.confirmPassword}
