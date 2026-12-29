@@ -705,7 +705,6 @@ const Booking = () => {
                     onClick={handleProceedToPayment}
                     className="cb-btn-primary w-100 mt-4 py-3"
                   >
-                    <i className="bi bi-lock-fill"></i>
                     {selectedSeats.length > 0
                       ? `PROCEED TO PAY • ₹${selectedSeats.length * (show?.ticketPrice || 0)}`
                       : "SELECT SEATS TO CONTINUE"}
